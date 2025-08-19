@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ayan.kz — витрина</title>
+<style>
+/* ==================== THEME TOKENS ==================== */
+:root{
+  --radius: 14px;
+  --curve: .28s cubic-bezier(.2,.9,.3,1);
+
+  /* light */
+  --light-bg: linear-gradient(135deg,#ffffff,#f5f7fa);
+  --light-surface: #ffffff;
+  --light-surface-2: #f6f8fb;
+  --light-text: #222;
+  --light-muted: #5b6472;
+  --light-border: #e7eaf0;
+  --light-accent: #00b4d8;
+  --light-accent-2:#48cae4;
+  --light-glow: 0 20px 60px rgba(0,180,216,.15);
+
+  /* dark */
+  --dark-bg: linear-gradient(135deg,#1a1a1a,#2a2a2a);
+  --dark-surface: #0f0f10;
+  --dark-surface-2:#131416;
+  --dark-text: #f0f2f5;
+  --dark-muted: #9aa0a6;
+  --dark-border: #23262b;
+  --dark-accent:#00f5d4;
+  --dark-accent-2:#14ffd1;
+  --dark-glow: 0 20px 60px rgba(0,245,212,.15);
+}
+
+/* map tokens by theme */
+html[data-theme="light"]{
+  --bg: var(--light-bg);
+  --panel: var(--light-surface);
+  --panel-2: var(--light-surface-2);
+  --text: var(--light-text);
+  --muted: var(--light-muted);
+  --border: var(--light-border);
+  --accent: var(--light-accent);
+  --accent-2: var(--light-accent-2);
+  --glow: var(--light-glow);
+  --shadow: 0 12px 32px rgba(0,0,0,.06);
+}
+html[data-theme="dark"]{
+  --bg: var(--dark-bg);
+  --panel: var(--dark-surface);
+  --panel-2: var(--dark-surface-2);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --border: var(--dark-border);
+  --accent: var(--dark-accent);
+  --accent-2: var(--dark-accent-2);
+  --glow: var(--dark-glow);
+  --shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+/* ==================== BASE ==================== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family: Inter,system-ui,Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg) fixed;
+  line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+.container{
+  width:min(75vw,1100px);
+  margin:0 auto;
+}
+.pad{padding:0 clamp(12px,2vw,20px)}
+.section{padding:28px 0}
+
+/* ==================== HEADER ==================== */
+header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:saturate(120%) blur(8px);
+  background:linear-gradient(180deg,rgba(0,0,0,.18),transparent);
+  border-bottom:1px solid var(--border);
+}
+.head-row{
+  height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.logo{font-weight:900; letter-spacing:.6px; color:var(--accent); font-size:20px}
+.controls{display:flex; align-items:center; gap:10px}
+.search-wrap{position:relative}
+.input{height:44px; width:min(46vw,360px); padding:8px 12px 8px 40px; border-radius:999px; border:1px solid var(--border); background:var(--panel-2); color:var(--text); transition:all var(--curve); box-shadow:var(--shadow)}
+.input::placeholder{color:var(--muted)}
+.input:focus{outline:none; border-color:var(--accent); box-shadow:var(--glow)}
+.search-ico{position:absolute; left:12px; top:50%; transform:translateY(-50%)}
+.btn{
+  border:1px solid var(--border);
+  background:var(--panel-2);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:transform var(--curve), box-shadow var(--curve), background var(--curve), color var(--curve);
+  box-shadow:var(--shadow);
+}
+.btn:hover{transform:translateY(-3px)}
+.btn--accent{background:var(--accent); color:#0c0f0f; border-color:transparent}
+.theme{display:flex; align-items:center; gap:8px}
+
+/* sorter dropdown */
+.sorter{position:relative}
+.sort-list{
+  position:absolute; right:0; top:52px; min-width:220px;
+  background:var(--panel); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); display:none; overflow:hidden;
+}
+.sort-list.open{display:block}
+.sort-list button{display:block; width:100%; background:transparent; border:none; color:var(--text); text-align:left; padding:10px 12px; cursor:pointer}
+.sort-list button:hover{background:var(--panel-2)}
+
+/* ==================== TITLES (hover outline) ==================== */
+.sec-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:22px 0}
+.h-title{font-size:22px; font-weight:900; position:relative; padding:10px 14px; border-radius:12px; cursor:pointer}
+.h-title .outline{position:absolute; inset:-8px; border-radius:16px; border:2px solid transparent; transition:all .28s ease}
+.h-title:hover .outline{border-color:var(--accent); box-shadow:0 0 0 6px rgba(0,0,0,.04), var(--glow)}
+
+/* ==================== HERO ==================== */
+.hero{
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:20px;
+  padding:28px;
+  box-shadow:var(--shadow);
+}
+.hero-inner{
+  min-height:30vh;
+  border-radius:16px;
+  background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+  display:grid; place-items:center; text-align:center; padding:40px;
+}
+.hero-inner h1{font-size:clamp(22px,4vw,40px); color:var(--accent); background:rgba(0,0,0,.35); padding:.6em 1.2em; border-radius:12px}
+
+/* ==================== CAROUSEL ==================== */
+.carousel{overflow:hidden}
+.track{display:flex; gap:14px; transition:transform .5s var(--curve); padding:8px 0 6px}
+.slide{
+  min-width:260px; height:320px; border-radius:14px;
+  background:#222 center/cover no-repeat; cursor:pointer; position:relative;
+  box-shadow:var(--shadow); transition:transform .22s, box-shadow .22s
+}
+.slide:hover{transform:translateY(-6px)}
+.slide .label{position:absolute; left:12px; right:12px; bottom:12px; background:linear-gradient(180deg,transparent,rgba(0,0,0,.7)); padding:10px; border-radius:10px; color:var(--accent); font-weight:800}
+
+/* ==================== FILTERS + GRID ==================== */
+.filters{display:flex; flex-wrap:wrap; gap:8px}
+.fbtn{padding:8px 12px; border-radius:999px; border:1px solid var(--border); background:var(--panel-2); color:var(--text); cursor:pointer; transition:all var(--curve)}
+.fbtn.active, .fbtn:hover{background:var(--accent); color:#0c0f0f; border-color:transparent}
+
+.grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:14px;
+}
+.card{
+  height:260px; border-radius:14px; background:#1b1b1b center/cover no-repeat; position:relative; overflow:hidden; cursor:pointer;
+  border:1px solid var(--border); box-shadow:var(--shadow);
+  transition:transform .22s, box-shadow .22s
+}
+.card:hover{transform:translateY(-6px)}
+.card .badge{position:absolute; left:10px; right:10px; bottom:10px; background:linear-gradient(180deg,transparent,rgba(0,0,0,.65)); padding:10px; border-radius:10px; color:var(--accent); font-weight:800}
+.card .meta{position:absolute; left:10px; top:10px; font-size:12px; color:#fff; background:rgba(0,0,0,.45); padding:6px 8px; border-radius:999px}
+
+/* ==================== WHY-US PANEL ==================== */
+.why{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.why .box{
+  border:2px solid rgba(0,0,0,.0);
+  border-radius:16px;
+  padding:18px;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.05));
+  transition:box-shadow var(--curve), border-color var(--curve), transform var(--curve);
+}
+.why .box:hover{box-shadow:var(--glow); border-color:var(--accent); transform:translateY(-2px)}
+.why h3{font-size:20px; margin-bottom:6px}
+.why p{font-size:16px; color:var(--muted)}
+
+/* ==================== DRAWER (CART) ==================== */
+.drawer{
+  position:fixed; right:-460px; top:12px; width:440px; height:calc(100vh - 24px);
+  background:var(--panel); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow);
+  transition:right .34s; z-index:60; display:flex; flex-direction:column; padding:14px;
+}
+.drawer.open{right:12px}
+.dhead{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.wallet{display:flex; align-items:center; gap:8px; margin:10px 0; padding:10px 12px; border-radius:12px; background:var(--panel-2); border:1px dashed var(--border)}
+.wallet .bal{font-weight:900; color:var(--accent)}
+.items{margin-top:8px; overflow:auto; flex:1; display:flex; flex-direction:column; gap:10px}
+.row{display:flex; justify-content:space-between; align-items:center; border:1px solid var(--border); border-radius:12px; background:var(--panel-2); padding:10px}
+.rname{font-weight:800}
+.small{font-size:13px; color:var(--muted)}
+.qbtn{border:1px solid var(--border); background:transparent; color:var(--text); padding:6px 8px; border-radius:8px; cursor:pointer}
+
+.promo{display:flex; gap:8px; margin-top:10px}
+.promo input{flex:1; padding:10px; border-radius:12px; border:1px solid var(--border); background:var(--panel-2); color:var(--text)}
+.total{display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-weight:900; padding-top:10px; border-top:1px dashed var(--border)}
+.buy{margin-top:8px}
+
+/* ==================== MODALS ==================== */
+.modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.5); z-index:80}
+.modal.open{display:grid}
+.modal .box{
+  width:min(92vw,960px);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:16px;
+  display:grid; gap:16px; grid-template-columns:1fr 360px;
+}
+.modal .photo{border-radius:12px; background:#111 center/cover no-repeat; min-height:340px}
+.modal .info{display:flex; flex-direction:column; gap:8px}
+.info h3{font-size:20px}
+.kcal{font-size:13px; color:var(--muted)}
+.qty{display:flex; gap:8px; align-items:center; margin-top:10px}
+
+/* ==================== ANIMS ==================== */
+.fade-up{opacity:0; transform:translateY(18px); transition:all .6s cubic-bezier(.2,.9,.3,1)}
+.fade-up.visible{opacity:1; transform:none}
+
+@media (max-width:900px){
+  .modal .box{grid-template-columns:1fr}
+  .container{width:min(90vw,1100px)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container pad head-row">
+    <div class="logo">ayan</div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input id="search" class="input" placeholder="поиск товара..." />
+      </div>
+
+      <div class="sorter">
+        <button id="sortBtn" class="btn">сортировка ▾</button>
+        <div id="sortList" class="sort-list" aria-hidden="true">
+          <button data-sort="popular">по популярности</button>
+          <button data-sort="price-asc">по цене: дешёвле → дороже</button>
+          <button data-sort="price-desc">по цене: дороже → дешевле</button>
+        </div>
+      </div>
+
+      <button id="openCart" class="btn btn--accent">🛒 корзина</button>
+
+      <div class="theme">
+        <button id="themeToggle" class="btn" title="переключить тему">🌙/🌞</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container pad hero fade-up">
+      <div class="hero-inner">
+        <h1>добро пожаловать на ayan.kz</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR -->
+  <section class="section fade-up">
+    <div class="container pad">
+      <div class="sec-head">
+        <div class="h-title">Популярное <span class="outline"></span></div>
+        <a href="#showcase" class="small">→ ко всем товарам</a>
+      </div>
+
+      <div class="carousel">
+        <div id="track" class="track">
+          <!-- slides -->
+          <div class="slide" data-cat="milk" data-name="Фермерское молоко 3,5%" data-price="900" data-pop="120"
+               data-desc="Состав: молоко коровье пастеризованное. Без добавок. Источник кальция и белка."
+               data-kcal="64 ккал/100 мл"
+               style="background-image:url('https://images.unsplash.com/photo-1584270354949-1f6a904f6cb1?q=80&w=1000&auto=format&fit=crop')">
+            <div class="label">Фермерское молоко — 900 ₸</div>
+          </div>
+
+          <div class="slide" data-cat="fruits" data-name="Яблоки сладкие" data-price="1200" data-pop="90"
+               data-desc="Состав: яблоки свежие. Богаты клетчаткой и витамином C."
+               data-kcal="52 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1576402187871-cb93e55f35c8?q=80&w=1000&auto=format&fit=crop')">
+            <div class="label">Яблоки — 1200 ₸</div>
+          </div>
+
+          <div class="slide" data-cat="meat" data-name="Стейк мраморной говядины" data-price="5000" data-pop="300"
+               data-desc="Состав: говядина премиум. Богат белком и железом."
+               data-kcal="250 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1604908176981-d66a98db723f?q=80&w=1200&auto=format&fit=crop')">
+            <div class="label">Стейк — 5000 ₸</div>
+          </div>
+
+          <div class="slide" data-cat="drinks" data-name="Кола 1 л" data-price="650" data-pop="60"
+               data-desc="Состав: вода газированная, сахар, карамель, кофеин. Освежает."
+               data-kcal="42 ккал/100 мл"
+               style="background-image:url('https://images.unsplash.com/photo-1580910051074-3d955d6a67a5?q=80&w=1200&auto=format&fit=crop')">
+            <div class="label">Кола 1 л — 650 ₸</div>
+          </div>
+
+          <div class="slide" data-cat="fruits" data-name="Манго спелое" data-price="1800" data-pop="85"
+               data-desc="Состав: манго. Сладкий тропический вкус, источник витамина A."
+               data-kcal="60 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1540206276207-3af25c08abc4?q=80&w=1100&auto=format&fit=crop')">
+            <div class="label">Манго — 1800 ₸</div>
+          </div>
+
+          <div class="slide" data-cat="cheese" data-name="Сыр Камамбер" data-price="4200" data-pop="70"
+               data-desc="Состав: молоко пастеризованное, закваска, соль. Нежная белая плесень."
+               data-kcal="300 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1100&auto=format&fit=crop')">
+            <div class="label">Камамбер — 4200 ₸</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section id="showcase" class="section fade-up">
+    <div class="container pad">
+      <div class="sec-head">
+        <div class="h-title">Витрина <span class="outline"></span></div>
+        <div class="small">поиск и сортировка вверху • клик — карточка товара • двойной клик — быстро в корзину</div>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="fbtn active" data-cat="all">всё</button>
+        <button class="fbtn" data-cat="milk">молочные</button>
+        <button class="fbtn" data-cat="fruits">фрукты</button>
+        <button class="fbtn" data-cat="meat">мясо</button>
+        <button class="fbtn" data-cat="drinks">газировки</button>
+        <button class="fbtn" data-cat="cheese">сыры</button>
+        <button class="fbtn" data-cat="sweets">сладости</button>
+        <button class="fbtn" data-cat="veggies">овощи</button>
+      </div>
+
+      <div class="section" style="padding-top:14px">
+        <div id="grid" class="grid">
+          <!-- milk -->
+          <div class="card milk" data-name="Фермерское молоко 3,5%" data-price="900" data-pop="120"
+               data-desc="Состав: молоко коровье пастеризованное. Источник кальция и белка."
+               data-kcal="64 ккал/100 мл"
+               style="background-image:url('https://images.unsplash.com/photo-1584270354949-1f6a904f6cb1?q=80&w=1000&auto=format&fit=crop')">
+            <span class="meta">молочные</span>
+            <div class="badge">Фермерское молоко — 900 ₸</div>
+          </div>
+
+          <div class="card milk" data-name="Йогурт клубничный" data-price="750" data-pop="80"
+               data-desc="Состав: молоко, закваска, клубника, сахар. Нежный вкус."
+               data-kcal="95 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1542444459-db63c9f4b576?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">молочные</span>
+            <div class="badge">Йогурт — 750 ₸</div>
+          </div>
+
+          <div class="card milk" data-name="Сливки 30%" data-price="1200" data-pop="50"
+               data-desc="Состав: сливки пастеризованные. Подходят для кофе и десертов."
+               data-kcal="292 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1547542729-7b41f8d60dd1?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">молочные</span>
+            <div class="badge">Сливки — 1200 ₸</div>
+          </div>
+
+          <!-- fruits -->
+          <div class="card fruits" data-name="Яблоки сладкие" data-price="1200" data-pop="90"
+               data-desc="Состав: яблоки свежие. Много клетчатки и витамина C."
+               data-kcal="52 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1576402187871-cb93e55f35c8?q=80&w=1000&auto=format&fit=crop')">
+            <span class="meta">фрукты</span>
+            <div class="badge">Яблоки — 1200 ₸</div>
+          </div>
+
+          <div class="card fruits" data-name="Манго спелое" data-price="1800" data-pop="85"
+               data-desc="Состав: манго. Сочный тропический вкус, источник витамина A."
+               data-kcal="60 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1540206276207-3af25c08abc4?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">фрукты</span>
+            <div class="badge">Манго — 1800 ₸</div>
+          </div>
+
+          <div class="card fruits" data-name="Бананы" data-price="900" data-pop="105"
+               data-desc="Состав: бананы. Источник калия и энергии."
+               data-kcal="96 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1574226516831-e1dff420e37c?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">фрукты</span>
+            <div class="badge">Бананы — 900 ₸</div>
+          </div>
+
+          <!-- meat -->
+          <div class="card meat" data-name="Стейк мраморной говядины" data-price="5000" data-pop="300"
+               data-desc="Состав: говядина премиум. Богат белком и железом."
+               data-kcal="250 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1604908176981-d66a98db723f?q=80&w=1200&auto=format&fit=crop')">
+            <span class="meta">мясо</span>
+            <div class="badge">Стейк — 5000 ₸</div>
+          </div>
+
+          <div class="card meat" data-name="Говяжий фарш" data-price="2300" data-pop="140"
+               data-desc="Состав: говядина 100%. Идеален для котлет и пасты."
+               data-kcal="217 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop')">
+            <span class="meta">мясо</span>
+            <div class="badge">Фарш — 2300 ₸</div>
+          </div>
+
+          <div class="card meat" data-name="Куриные бёдра" data-price="1900" data-pop="160"
+               data-desc="Состав: курица охлаждённая. Сочная и питательная."
+               data-kcal="209 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1604908176979-4b3a6c7f5b06?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">мясо</span>
+            <div class="badge">Бёдра — 1900 ₸</div>
+          </div>
+
+          <!-- drinks -->
+          <div class="card drinks" data-name="Кола 1 л" data-price="650" data-pop="60"
+               data-desc="Состав: вода газ., сахар, карамель, кофеин."
+               data-kcal="42 ккал/100 мл"
+               style="background-image:url('https://images.unsplash.com/photo-1580910051074-3d955d6a67a5?q=80&w=1200&auto=format&fit=crop')">
+            <span class="meta">газировки</span>
+            <div class="badge">Кола 1 л — 650 ₸</div>
+          </div>
+
+          <div class="card drinks" data-name="Спрайт 1 л" data-price="600" data-pop="72"
+               data-desc="Состав: вода газ., сахар, натуральные ароматизаторы."
+               data-kcal="41 ккал/100 мл"
+               style="background-image:url('https://images.unsplash.com/photo-1580910113929-4aa5f4c8f9a9?q=80&w=1200&auto=format&fit=crop')">
+            <span class="meta">газировки</span>
+            <div class="badge">Спрайт 1 л — 600 ₸</div>
+          </div>
+
+          <div class="card drinks" data-name="Энергетик классический" data-price="900" data-pop="40"
+               data-desc="Состав: вода газ., сахар, кофеин, таурин, витамины B."
+               data-kcal="45 ккал/100 мл"
+               style="background-image:url('https://images.unsplash.com/photo-1563245378-9b7e1e8a8d34?q=80&w=1200&auto=format&fit=crop')">
+            <span class="meta">газировки</span>
+            <div class="badge">Энергетик — 900 ₸</div>
+          </div>
+
+          <!-- cheese -->
+          <div class="card cheese" data-name="Сыр Камамбер" data-price="4200" data-pop="70"
+               data-desc="Состав: молоко паст., закваска, соль. Мягкий сливочный вкус."
+               data-kcal="300 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">сыры</span>
+            <div class="badge">Камамбер — 4200 ₸</div>
+          </div>
+
+          <div class="card cheese" data-name="Сыр Пармезан" data-price="4800" data-pop="55"
+               data-desc="Состав: молоко, соль, ферменты. Выдержанный, яркий вкус."
+               data-kcal="392 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1617191515482-7f4c6b8f8f6b?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">сыры</span>
+            <div class="badge">Пармезан — 4800 ₸</div>
+          </div>
+
+          <!-- sweets -->
+          <div class="card sweets" data-name="Пирожное сливочное" data-price="1500" data-pop="95"
+               data-desc="Состав: мука, сливки, сахар, масло. Нежное и сладкое."
+               data-kcal="320 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1590080876838-40b3fc88a915?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">сладости</span>
+            <div class="badge">Пирожное — 1500 ₸</div>
+          </div>
+
+          <div class="card sweets" data-name="Шоколад тёмный 70%" data-price="700" data-pop="110"
+               data-desc="Состав: какао-масса, какао-масло, сахар. Без молока."
+               data-kcal="540 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">сладости</span>
+            <div class="badge">Шоколад — 700 ₸</div>
+          </div>
+
+          <!-- veggies -->
+          <div class="card veggies" data-name="Брокколи свежая" data-price="900" data-pop="48"
+               data-desc="Состав: брокколи. Источник витаминов K и C."
+               data-kcal="34 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">овощи</span>
+            <div class="badge">Брокколи — 900 ₸</div>
+          </div>
+
+          <div class="card veggies" data-name="Огурцы грунтовые" data-price="700" data-pop="65"
+               data-desc="Состав: огурцы. Освежающие, много воды и минералов."
+               data-kcal="15 ккал/100 г"
+               style="background-image:url('https://images.unsplash.com/photo-1625944183611-f8949cc57d3a?q=80&w=1100&auto=format&fit=crop')">
+            <span class="meta">овощи</span>
+            <div class="badge">Огурцы — 700 ₸</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section fade-up">
+    <div class="container pad why">
+      <div class="box">
+        <h3>Почему мы</h3>
+        <p>Вы экономите время, получая свежие продукты с проверенных хозяйств — мы выбираем лучшее, храним правильно и доставляем быстро. Прозрачные цены, честные веса и забота в деталях: от аккуратной упаковки до поддержки 24/7. Попробуйте — почувствуете разницу уже с первого заказа.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CART DRAWER -->
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="dhead">
+    <div>
+      <div style="font-weight:900">корзина</div>
+      <div class="small">клик по товару — карточка • двойной клик — быстро добавить</div>
+    </div>
+    <button id="closeDrawer" class="btn btn--accent">закрыть</button>
+  </div>
+
+  <div class="wallet">
+    <span>👛</span>
+    <div style="display:flex;flex-direction:column">
+      <div class="small">кошелёк</div>
+      <div class="bal" id="balDisplay">1 000 000 ₸</div>
+    </div>
+    <button class="btn" style="margin-left:auto; opacity:.6; cursor:not-allowed" title="пополнение скоро">пополнить баланс</button>
+  </div>
+
+  <div id="items" class="items"></div>
+
+  <div class="promo">
+    <input id="promoInput" placeholder="промокод (нажми OK)">
+    <button id="promoOk" class="btn btn--accent">OK</button>
+  </div>
+
+  <div class="total">
+    <div>итого</div><div id="total">0 ₸</div>
+  </div>
+
+  <button id="buyNow" class="btn btn--accent buy">купить сейчас</button>
+  <div class="small" style="margin-top:6px">промокод: <b>«моя мама лучшая»</b> — скидка 20% (после «OK»)</div>
+</aside>
+
+<!-- PRODUCT MODAL -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="box">
+    <div id="modalPhoto" class="photo"></div>
+    <div class="info">
+      <h3 id="modalName"></h3>
+      <div id="modalPrice" class="small"></div>
+      <div id="modalKcal" class="kcal"></div>
+      <p id="modalDesc" class="small" style="margin-top:6px"></p>
+
+      <div class="qty">
+        <button id="qtyMinus" class="qbtn">−</button>
+        <div id="qtyVal" style="min-width:28px;text-align:center">1</div>
+        <button id="qtyPlus" class="qbtn">+</button>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:8px">
+        <button id="addToCartModal" class="btn btn--accent">добавить в корзину</button>
+        <button id="closeModal" class="btn">закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="okModal" class="modal" aria-hidden="true">
+  <div class="box" style="display:grid;place-items:center">
+    <h3>Спасибо за покупку</h3>
+    <p class="small">приятного аппетита</p>
+  </div>
+</div>
+
+<script>
+/* ==================== HELPERS ==================== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const money = n => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₸';
+
+/* ==================== STATE (LOCALSTORAGE) ==================== */
+const LS_KEY = 'ayan_vitrine_v2';
+let state = {
+  items: [],       // {name, price, qty, pop, img}
+  promo: '',
+  promoApplied: false,
+  balance: 1000000,
+  theme: (localStorage.getItem('ayan_theme') || 'dark')
+};
+try{
+  const raw = localStorage.getItem(LS_KEY);
+  if(raw){ const data = JSON.parse(raw); state = {...state, ...data}; }
+}catch(e){ console.warn('ls read fail', e); }
+document.documentElement.setAttribute('data-theme', state.theme);
+const save = () => localStorage.setItem(LS_KEY, JSON.stringify(state));
+
+/* ==================== UI REFS ==================== */
+const drawer = $('#drawer'), openCartBtn = $('#openCart'), closeDrawerBtn = $('#closeDrawer'),
+      itemsEl = $('#items'), totalEl = $('#total'), balDisplay = $('#balDisplay'),
+      promoInput = $('#promoInput'), promoOk = $('#promoOk'), buyNow = $('#buyNow'),
+      searchInput = $('#search'), sortBtn = $('#sortBtn'), sortList = $('#sortList'),
+      grid = $('#grid'), track = $('#track'), themeToggle = $('#themeToggle');
+
+const modal = $('#modal'), modalPhoto = $('#modalPhoto'), modalName = $('#modalName'),
+      modalPrice = $('#modalPrice'), modalDesc = $('#modalDesc'), modalKcal = $('#modalKcal'),
+      qtyMinus = $('#qtyMinus'), qtyPlus = $('#qtyPlus'), qtyVal = $('#qtyVal'),
+      addToCartModal = $('#addToCartModal'), closeModal = $('#closeModal'), okModal = $('#okModal');
+
+/* ==================== RENDER CART ==================== */
+function renderCart(){
+  itemsEl.innerHTML = '';
+  let total = 0;
+  state.items.forEach((it, idx)=>{
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `
+      <div style="display:flex;flex-direction:column">
+        <div class="rname">${it.name}</div>
+        <div class="small">цена: ${money(it.price)}</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <span class="small">x${it.qty}</span>
+        <button class="qbtn" data-idx="${idx}" data-op="-">−</button>
+        <button class="qbtn" data-idx="${idx}" data-op="+">+</button>
+        <button class="qbtn" data-idx="${idx}" data-op="del">удалить</button>
+      </div>`;
+    itemsEl.appendChild(row);
+    total += it.price * it.qty;
+  });
+  let final = total;
+  if(state.promoApplied && (state.promo||'').trim().toLowerCase() === 'моя мама лучшая'){
+    final = Math.round(final * 0.8);
+  }
+  totalEl.textContent = money(final);
+  balDisplay.textContent = money(state.balance);
+  save();
+}
+
+/* ==================== CART UTILS ==================== */
+function addToCartObj(obj){
+  const found = state.items.find(x=>x.name===obj.name);
+  if(found) found.qty += obj.qty || 1;
+  else state.items.push({...obj, qty: obj.qty || 1});
+  renderCart(); openDrawer();
+}
+
+/* drawer open/close */
+const openDrawer = ()=>{ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); };
+const closeDrawer = ()=>{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); };
+openCartBtn.addEventListener('click', openDrawer);
+closeDrawerBtn.addEventListener('click', closeDrawer);
+document.addEventListener('click', e=>{ if(!drawer.classList.contains('open')) return; if(e.target.closest('#drawer') || e.target.closest('#openCart')) return; closeDrawer(); });
+
+/* qty ops inside drawer */
+itemsEl.addEventListener('click', e=>{
+  const b = e.target.closest('.qbtn'); if(!b) return;
+  const i = +b.dataset.idx, op = b.dataset.op;
+  if(op === '+') state.items[i].qty++;
+  else if(op === '-' && state.items[i].qty>1) state.items[i].qty--;
+  else if(op === 'del') state.items.splice(i,1);
+  renderCart();
+});
+
+/* ==================== PROMO ==================== */
+promoOk.addEventListener('click', ()=>{
+  state.promo = promoInput.value || '';
+  if(state.promo.trim().toLowerCase() === 'моя мама лучшая'){
+    state.promoApplied = true;
+    promoOk.textContent = 'OK ✓';
+    promoOk.disabled = true;
+    promoInput.disabled = true;
+  } else {
+    state.promoApplied = false;
+    alert('промокод неверный');
+  }
+  renderCart();
+});
+
+/* buy */
+buyNow.addEventListener('click', ()=>{
+  let total = state.items.reduce((s,it)=>s + it.price*it.qty, 0);
+  if(state.promoApplied && (state.promo||'').trim().toLowerCase()==='моя мама лучшая') total = Math.round(total*0.8);
+  if(total===0){ alert('корзина пуста'); return; }
+  if(state.balance < total){ alert('недостаточно средств'); return; }
+  state.balance -= total;
+  state.items = []; state.promo=''; state.promoApplied=false;
+  promoInput.value=''; promoInput.disabled=false; promoOk.textContent='OK'; promoOk.disabled=false;
+  renderCart();
+  okModal.classList.add('open'); setTimeout(()=> okModal.classList.remove('open'), 1600);
+});
+
+/* ==================== PRODUCT MODAL ==================== */
+let currentModalItem = null;
+function openProductModal(item){
+  currentModalItem = item;
+  modalPhoto.style.backgroundImage = `url('${item.img||''}')`;
+  modalName.textContent = item.name;
+  modalPrice.textContent = 'Цена: ' + money(item.price);
+  modalDesc.textContent = item.desc || 'Описание отсутствует';
+  modalKcal.textContent = item.kcal ? `Пищевая ценность: ${item.kcal}` : '';
+  qtyVal.textContent = '1';
+  modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+}
+function closeProductModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); currentModalItem=null; }
+qtyMinus.addEventListener('click', ()=>{ let v=+qtyVal.textContent; if(v>1) qtyVal.textContent=v-1; });
+qtyPlus.addEventListener('click', ()=>{ let v=+qtyVal.textContent; qtyVal.textContent=v+1; });
+addToCartModal.addEventListener('click', ()=>{
+  if(!currentModalItem) return;
+  addToCartObj({ name: currentModalItem.name, price: Number(currentModalItem.price), qty: +qtyVal.textContent, pop: currentModalItem.pop||0, img: currentModalItem.img||'' });
+  closeProductModal();
+});
+closeModal.addEventListener('click', closeProductModal);
+modal.addEventListener('click', e=>{ if(e.target === modal) closeProductModal(); });
+
+/* attach handlers to slides/cards */
+function elToItem(el){
+  const style = el.style.backgroundImage;
+  const url = style.startsWith('url(') ? style.slice(5, -2) : '';
+  return {
+    name: el.dataset.name,
+    price: +el.dataset.price,
+    pop: +el.dataset.pop || 0,
+    desc: el.dataset.desc || '',
+    kcal: el.dataset.kcal || '',
+    img: url
+  };
+}
+$$('.slide').forEach(s=>{
+  const item = elToItem(s);
+  s.addEventListener('click', ()=> openProductModal(item));
+  s.addEventListener('dblclick', ()=> addToCartObj({...item, qty:1}));
+});
+$$('#grid .card').forEach(c=>{
+  const item = elToItem(c);
+  c.addEventListener('click', ()=> openProductModal(item));
+  c.addEventListener('dblclick', ()=> addToCartObj({...item, qty:1}));
+});
+
+/* ==================== SEARCH / FILTER / SORT ==================== */
+searchInput.addEventListener('input', ()=>{
+  const q = searchInput.value.trim().toLowerCase();
+  $$('#grid .card').forEach(carсладостиd=>{
+    const name = (card.dataset.name||'').toLowerCase();
+    card.style.display = name.includes(q) ? 'block' : 'none';
+  });
+});
+
+$$('.fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    $$('.fbtn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const cat = b.dataset.cat;
+    $$('#grid .card').forEach(card=>{
+      const show = cat==='all' || card.classList.contains(cat);
+      card.style.display = show ? 'block' : 'none';
+    });
+  });
+});
+
+sortBtn.addEventListener('click', ()=> sortList.classList.toggle('open'));
+sortList.addEventListener('click', e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  const mode = btn.dataset.sort;
+  const cards = $$('#grid .card').slice();
+  let arr = cards.map(c=>({ el:c, name:c.dataset.name, price:+c.dataset.price, pop:+(c.dataset.pop||0) }));
+  if(mode==='price-asc') arr.sort((a,b)=>a.price-b.price);
+  else if(mode==='price-desc') arr.sort((a,b)=>b.price-a.price);
+  else if(mode==='popular') arr.sort((a,b)=>b.pop-a.pop);
+  arr.forEach((it, i)=>{ it.el.style.opacity='0'; setTimeout(()=>{ grid.appendChild(it.el); it.el.style.transition='opacity .28s'; it.el.style.opacity='1'; }, i*30); });
+  sortList.classList.remove('open');
+});
+
+/* ==================== CAROUSEL AUTOSCROLL ==================== */
+let ix=0; const slides = $$('.slide');
+function setTrack(){ const w=slides[0]?.clientWidth||260; track.style.transform = `translateX(${-ix*(w+14)}px)`; }
+let auto = setInterval(()=>{ ix = (ix+1)%slides.length; setTrack(); }, 3000);
+track.addEventListener('mouseenter', ()=> clearInterval(auto));
+track.addEventListener('mouseleave', ()=> auto = setInterval(()=>{ ix=(ix+1)%slides.length; setTrack(); }, 3000));
+window.addEventListener('resize', setTrack);
+
+/* ==================== SCROLL ANIM (fade-up) ==================== */
+const io = new IntersectionObserver((en)=> en.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:.12});
+$$('.fade-up').forEach(n=> io.observe(n));
+
+/* ==================== THEME TOGGLE ==================== */
+themeToggle.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  state.theme = next;
+  localStorage.setItem('ayan_theme', next);
+  save();
+});
+
+/* ==================== INIT ==================== */
+renderCart();
+setTrack();
+</script>
+</body>
+</html>
